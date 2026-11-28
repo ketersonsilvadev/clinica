@@ -1,0 +1,200 @@
+/* CLÍNICA VIDA PLENA - style.css (versão 3, estrutura inspirada na Navalha D'Ouro)
+   Mobile primeiro. Os @media no final ajustam tablet e desktop. */
+
+/* 1. DESIGN SYSTEM: tudo que se repete vira variável */
+:root {
+  --vinho: #3d0f2a;
+  --rosa-escuro: #8a1c4a;
+  --rosa: #c2255c;
+  --rosa-hover: #a61e4d;
+  --rosa-claro: #fdeef4;
+  --fundo: #fffafc;
+  --texto: #2b1c22;
+  --texto-suave: #6b5560;
+  --borda: #f2c6d8;
+  --branco: #fff;
+  --titulo: "Bricolage Grotesque", system-ui, sans-serif;
+  --corpo: "Figtree", system-ui, sans-serif;
+  --raio: 20px;
+  --espaco: 4.5rem;
+}
+
+/* 2. RESET E BASE */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { font-family: var(--corpo); color: var(--texto); background: var(--fundo); line-height: 1.65; }
+h1, h2, h3 { font-family: var(--titulo); line-height: 1.12; color: var(--vinho); }
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; margin-bottom: 1rem; }
+h3 { font-size: 1.2rem; }
+a { color: var(--rosa); }
+ul { list-style: none; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* 3. ACESSIBILIDADE */
+.pular { position: absolute; left: -999px; background: var(--vinho); color: var(--branco); padding: .6rem 1rem; z-index: 50; }
+.pular:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+
+/* 4. BOTÕES */
+.botao {
+  display: inline-block; padding: .9rem 1.7rem; border: 2px solid var(--rosa); border-radius: 999px;
+  background: var(--rosa); color: var(--branco); font: 600 1rem var(--corpo);
+  text-decoration: none; cursor: pointer; transition: background .2s, color .2s;
+}
+.botao:hover { background: var(--rosa-hover); border-color: var(--rosa-hover); }
+.botao-p { padding: .55rem 1.2rem; font-size: .95rem; }
+.botao-contorno { background: transparent; border-color: var(--branco); }
+.botao-contorno:hover { background: var(--branco); color: var(--vinho); border-color: var(--branco); }
+.botao-claro { background: var(--branco); border-color: var(--branco); color: var(--rosa-escuro); }
+.botao-claro:hover { background: var(--rosa-claro); border-color: var(--rosa-claro); }
+
+/* 5. CABEÇALHO (no celular some o menu e fica logo + botão) */
+.topo { position: sticky; top: 0; z-index: 20; background: var(--branco); border-bottom: 1px solid var(--borda); }
+.topo-barra { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+.logo { font: 600 1.4rem var(--titulo); color: var(--vinho); text-decoration: none; }
+.logo b { color: var(--rosa); }
+.topo-barra .botao-p { margin-left: auto; margin-right: .75rem; }
+.topo nav { display: none; position: absolute; top: 4rem; left: 0; right: 0; background: var(--branco); border-bottom: 1px solid var(--borda); padding: .5rem 1.25rem 1rem; }
+.topo nav.aberto { display: flex; flex-direction: column; }
+.topo nav a { color: var(--texto); text-decoration: none; font-weight: 600; padding: .7rem 0; }
+
+/* botão hambúrguer: 3 barras que viram um X quando o menu abre */
+.menu-botao { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 2.6rem; height: 2.6rem; padding: 0 .65rem; background: none; border: 1px solid var(--borda); border-radius: 12px; cursor: pointer; }
+.menu-botao span { display: block; height: 2px; background: var(--vinho); border-radius: 2px; transition: transform .2s, opacity .2s; }
+.menu-botao[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-botao[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-botao[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.topo nav a:hover { color: var(--rosa); }
+
+/* 6. HERO */
+.hero { background: var(--vinho); color: var(--rosa-claro); padding: 3.5rem 0 var(--espaco); }
+.hero h1 { color: var(--branco); margin-bottom: 1rem; }
+.hero-grade { display: grid; gap: 2.5rem; align-items: center; }
+.selo { display: inline-block; font-weight: 600; font-size: .9rem; color: #f7b6cf; border: 1px solid #7a3354; border-radius: 999px; padding: .25rem .9rem; margin-bottom: 1.2rem; }
+.hero-p { font-size: 1.1rem; max-width: 46ch; margin-bottom: 1.6rem; }
+.botoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2rem; }
+.numeros { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; font-size: .9rem; }
+.numeros strong { display: block; font: 700 1.9rem var(--titulo); color: var(--branco); }
+
+/* 7. FOTOS PROVISÓRIAS: blocos de cor até chegarem as fotos reais */
+.foto { position: relative; border-radius: 28px; min-height: 280px; background: linear-gradient(145deg, #e0457b, var(--rosa-escuro) 70%); }
+.foto-sobre { background: linear-gradient(145deg, #f7b6cf, var(--rosa)); }
+.etiqueta { position: absolute; left: 1rem; bottom: 1rem; background: var(--branco); color: var(--vinho); font-weight: 600; font-size: .9rem; padding: .5rem 1rem; border-radius: 999px; }
+
+/* 8. SEÇÕES */
+.secao { padding: var(--espaco) 0; }
+.secao-rosa { background: var(--rosa-claro); }
+.sobretitulo { color: var(--rosa); font-weight: 600; margin-bottom: .5rem; }
+.lead { color: var(--texto-suave); max-width: 52ch; margin-bottom: 2rem; }
+.duas-colunas { display: grid; gap: 2.5rem; align-items: center; }
+.topo-alinhado { align-items: start; }
+.checks { margin: 1.2rem 0 1.8rem; }
+.checks li { padding-left: 1.7rem; position: relative; margin-bottom: .5rem; }
+.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--rosa); font-weight: 700; }
+
+/* 9. SERVIÇOS */
+.grade-servicos { display: grid; gap: 1.25rem; }
+.servico { position: relative; background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; }
+.servico-foto { height: 150px; }
+.f1 { background: linear-gradient(135deg, #f7b6cf, #e0457b); }
+.f2 { background: linear-gradient(135deg, #e0457b, #8a1c4a); }
+.f3 { background: linear-gradient(135deg, #fbd3e3, #d6598a); }
+.f4 { background: linear-gradient(135deg, #d6598a, #5c1639); }
+.servico-corpo { padding: 1.25rem; }
+.servico-corpo p { color: var(--texto-suave); margin: .4rem 0 1rem; }
+.servico-corpo a { font-weight: 600; text-decoration: none; }
+.destaque { position: absolute; top: .8rem; left: .8rem; z-index: 1; background: var(--vinho); color: var(--branco); font-size: .8rem; font-weight: 600; padding: .25rem .8rem; border-radius: 999px; }
+
+/* 9b. EQUIPE: foto no topo, texto embaixo (sem borda de cartão) */
+.grade-equipe { display: grid; gap: 2rem; margin-top: 1.5rem; }
+.membro { max-width: 320px; margin: 0 auto; width: 100%; }
+.membro-foto { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 24px; margin-bottom: 1rem; background: linear-gradient(145deg, #f7b6cf, var(--rosa)); display: grid; place-items: center; }
+.membro-foto span { font: 700 3.5rem var(--titulo); color: var(--branco); }
+.membro-foto img { width: 100%; height: 100%; object-fit: cover; } /* a foto real preenche o quadro sem distorcer */
+.membro p { color: var(--texto-suave); }
+.membro small { color: var(--rosa-escuro); font-weight: 600; }
+
+/* 10. DIFERENCIAIS: linhas com borda, sem cartões */
+.grade-dif { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.grade-dif div { border-top: 3px solid var(--rosa); padding-top: 1rem; }
+.grade-dif p { color: var(--texto-suave); margin-top: .3rem; }
+
+/* 11. DEPOIMENTOS */
+.grade-dep { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.dep { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.5rem; }
+.estrelas { color: var(--rosa); letter-spacing: 2px; margin-bottom: .6rem; }
+.dep blockquote { margin-bottom: 1.2rem; }
+.dep figcaption { display: flex; align-items: center; gap: .8rem; }
+.dep small { display: block; color: var(--texto-suave); }
+.avatar { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--rosa); color: var(--branco); font-weight: 700; }
+
+/* 12. FAIXA DE CHAMADA */
+.faixa { background: var(--rosa-escuro); color: var(--rosa-claro); text-align: center; padding: 3.5rem 0; }
+.faixa h2 { color: var(--branco); }
+.faixa p { margin-bottom: 1.5rem; }
+
+/* 13. CONTATO E FORMULÁRIO */
+.contato { margin-top: 1.5rem; }
+.contato dt { font-weight: 600; color: var(--vinho); margin-top: .8rem; }
+#form-agendamento { display: flex; flex-direction: column; gap: .4rem; padding: 1.5rem; background: var(--branco); border: 1px solid var(--borda); border-radius: 24px; }
+#form-agendamento label { font-weight: 600; margin-top: .6rem; }
+#form-agendamento input, #form-agendamento select { padding: .8rem 1rem; font: 1rem var(--corpo); border: 1px solid var(--borda); border-radius: 12px; background: var(--fundo); }
+#form-agendamento input:focus, #form-agendamento select:focus { border-color: var(--rosa); }
+#form-agendamento .botao { margin-top: 1.25rem; }
+
+/* 14. RODAPÉ */
+.rodape { background: var(--vinho); color: #e9c7d6; padding-top: 3.5rem; }
+.rodape .logo { color: var(--branco); }
+.rodape-grade { display: grid; gap: 2rem; }
+.rodape h3 { color: var(--branco); font-size: 1rem; margin-bottom: .8rem; }
+.rodape a:not(.logo) { display: block; color: #e9c7d6; text-decoration: none; margin-bottom: .4rem; }
+.rodape a:not(.logo):hover { color: var(--branco); }
+.rodape-grade p { margin-top: .5rem; }
+.direitos { text-align: center; font-size: .9rem; padding: 2rem 1rem; margin-top: 2.5rem; border-top: 1px solid #5a2440; }
+
+/* 15. TABLET (600px+) */
+@media (min-width: 600px) {
+  .grade-servicos, .grade-dif { grid-template-columns: repeat(2, 1fr); }
+  .rodape-grade { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 15b. EQUIPE em 3 colunas (700px+) */
+@media (min-width: 700px) {
+  .grade-equipe { grid-template-columns: repeat(3, 1fr); }
+  .membro { max-width: none; }
+}
+
+/* 16. DESKTOP (900px+) */
+@media (min-width: 900px) {
+  h1 { font-size: 3.6rem; }
+  h2 { font-size: 2.5rem; }
+  .topo nav, .topo nav.aberto { display: block; position: static; background: none; border: 0; padding: 0; }
+  .topo nav a { padding: 0; margin: 0 .9rem; }
+  .topo-barra .botao-p { margin-left: 0; margin-right: 0; }
+  .menu-botao { display: none; }
+  .hero-grade, .duas-colunas { grid-template-columns: 1.1fr 1fr; gap: 4rem; }
+  .foto-hero { min-height: 460px; }
+  .grade-servicos { grid-template-columns: repeat(4, 1fr); }
+  .grade-dif { grid-template-columns: repeat(4, 1fr); }
+  .grade-dep { grid-template-columns: repeat(3, 1fr); }
+  .rodape-grade { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; }
+}
+
+/* 17. RESPEITAR QUEM DESLIGA ANIMAÇÕES */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* 18. CONSENTIMENTO (LGPD) E PÁGINA DE PRIVACIDADE */
+#form-agendamento .aceite { display: flex; gap: .6rem; align-items: flex-start; margin-top: 1rem; }
+#form-agendamento .aceite input { flex: none; width: 1.25rem; height: 1.25rem; padding: 0; margin-top: .2rem; accent-color: var(--rosa); }
+#form-agendamento .aceite label { font-weight: 400; margin-top: 0; font-size: .95rem; }
+.rodape .direitos a:not(.logo) { display: inline; margin: 0 0 0 .5rem; text-decoration: underline; }
+.legal { padding: 3rem 0 var(--espaco); }
+.legal .container { max-width: 780px; }
+.legal h1 { margin-bottom: .5rem; }
+.legal h2 { font-size: 1.4rem; margin: 2rem 0 .6rem; }
+.legal p, .legal li { margin-bottom: .6rem; }
+.legal ul { list-style: disc; padding-left: 1.3rem; }
+.legal .atualizacao { color: var(--texto-suave); }
+.rodape-min { padding-top: 0; }
+.rodape-min .direitos { margin-top: 0; border-top: 0; }
