@@ -6,7 +6,7 @@
 
 // 1. CONFIGURAÇÃO: o que muda quando a clínica for real
 // Formato: 55 + DDD + número, só dígitos (sem espaço, parênteses ou traço)
-const WHATSAPP_CLINICA = "5500000000000";
+const WHATSAPP_CLINICA = "5534993362894";
 const NOME_CLINICA = "Clínica Vida Plena";
 
 // 2. PEGANDO OS ELEMENTOS DA PÁGINA
